@@ -22,5 +22,5 @@
 // shared state at all.
 //
 // Scaffold only. See docs/design/S4-websocket-seats-reconnect.md and
-// docs/design/S5-lobby-domain.md, issues #67-#80.
+// docs/design/S5-lobby-domain.md, issues #121-#134.
 package session

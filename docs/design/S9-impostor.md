@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S9, issues [#98–#102](https://github.com/Skill-issue-coding/OrdioArena/milestone/14) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S9, issues [#155–#159](https://github.com/Skill-issue-coding/OrdioArena/milestone/25) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §4.
 
@@ -89,11 +89,11 @@ Eliminated player reconnects as spectator, into spectator view.
 
 | Issue                                                               | Title                                         |
 | ------------------------------------------------------------------- | --------------------------------------------- |
-| [#98](https://github.com/Skill-issue-coding/OrdioArena/issues/98)   | Impostor role assignment and secret word draw |
-| [#99](https://github.com/Skill-issue-coding/OrdioArena/issues/99)   | Impostor phase chain and loop                 |
-| [#100](https://github.com/Skill-issue-coding/OrdioArena/issues/100) | Vote tally, elimination and win conditions    |
-| [#101](https://github.com/Skill-issue-coding/OrdioArena/issues/101) | Impostor resync of private role and word      |
-| [#102](https://github.com/Skill-issue-coding/OrdioArena/issues/102) | Impostor client views                         |
+| [#155](https://github.com/Skill-issue-coding/OrdioArena/issues/155)   | Impostor role assignment and secret word draw |
+| [#156](https://github.com/Skill-issue-coding/OrdioArena/issues/156)   | Impostor phase chain and loop                 |
+| [#157](https://github.com/Skill-issue-coding/OrdioArena/issues/157) | Vote tally, elimination and win conditions    |
+| [#158](https://github.com/Skill-issue-coding/OrdioArena/issues/158) | Impostor resync of private role and word      |
+| [#159](https://github.com/Skill-issue-coding/OrdioArena/issues/159) | Impostor client views                         |
 
 ## Open questions
 

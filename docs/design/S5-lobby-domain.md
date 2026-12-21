@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S5, issues [#75–#80](https://github.com/Skill-issue-coding/OrdioArena/milestone/10) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S5, issues [#129–#135](https://github.com/Skill-issue-coding/OrdioArena/milestone/21) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §4.
 
@@ -8,7 +8,7 @@
 
 **Goal:** full room lifecycle, across cluster.
 
-**Exit:** 3–12 players join and leave, host can leave without breaking room, empty lobby self-deletes.
+**Exit:** 1–12 players join and leave (per-mode limits checked at start), host can leave without breaking room, empty lobby self-deletes.
 
 ## Roster and host
 
@@ -91,14 +91,15 @@ System messages, join, leave, host transfer, Swedish, same stream.
 
 ## Issues
 
-| Issue                                                             | Title                                                   |
-| ----------------------------------------------------------------- | ------------------------------------------------------- |
-| [#75](https://github.com/Skill-issue-coding/OrdioArena/issues/75) | Roster, host role, host transfer, Swedish display names |
-| [#76](https://github.com/Skill-issue-coding/OrdioArena/issues/76) | Lobby settings as a validated schema                    |
-| [#77](https://github.com/Skill-issue-coding/OrdioArena/issues/77) | Settings UI generated from the schema                   |
-| [#78](https://github.com/Skill-issue-coding/OrdioArena/issues/78) | Render offline players instead of removing them         |
-| [#79](https://github.com/Skill-issue-coding/OrdioArena/issues/79) | Empty-lobby TTL and collection                          |
-| [#80](https://github.com/Skill-issue-coding/OrdioArena/issues/80) | Lobby chat                                              |
+| Issue                                                               | Title                                                   |
+| ------------------------------------------------------------------- | ------------------------------------------------------- |
+| [#129](https://github.com/Skill-issue-coding/OrdioArena/issues/129) | Roster, host role, host transfer, Swedish display names |
+| [#130](https://github.com/Skill-issue-coding/OrdioArena/issues/130) | Lobby settings as a validated schema                    |
+| [#131](https://github.com/Skill-issue-coding/OrdioArena/issues/131) | Settings UI generated from the schema                   |
+| [#132](https://github.com/Skill-issue-coding/OrdioArena/issues/132) | Render offline players instead of removing them         |
+| [#133](https://github.com/Skill-issue-coding/OrdioArena/issues/133) | Empty-lobby TTL and collection                          |
+| [#134](https://github.com/Skill-issue-coding/OrdioArena/issues/134) | Lobby chat                                              |
+| [#135](https://github.com/Skill-issue-coding/OrdioArena/issues/135) | Home and lobby views                                    |
 
 ## Open questions
 

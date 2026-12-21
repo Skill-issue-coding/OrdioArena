@@ -11,5 +11,5 @@
 // lobby is ever created from a client-supplied code) is only auditable if it
 // fits on a screen.
 //
-// See docs/design/S0-skeleton-tooling-ci.md, issue #50.
+// See docs/design/S0-skeleton-tooling-ci.md, issue #105.
 package httpx

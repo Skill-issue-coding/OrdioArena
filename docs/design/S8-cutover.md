@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S8, issues [#94–#97](https://github.com/Skill-issue-coding/OrdioArena/milestone/13) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S8, issues [#151–#154](https://github.com/Skill-issue-coding/OrdioArena/milestone/24) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §Scope.
 
@@ -80,12 +80,12 @@ Deploy procedure must drain first, then change membership. Write it down. Execut
 
 ## Issues
 
-| Issue                                                             | Title                                             |
-| ----------------------------------------------------------------- | ------------------------------------------------- |
-| [#94](https://github.com/Skill-issue-coding/OrdioArena/issues/94) | Delete server/ and frontend/, rename the new dirs |
-| [#95](https://github.com/Skill-issue-coding/OrdioArena/issues/95) | Rewrite CLAUDE.md and the per-directory READMEs   |
-| [#96](https://github.com/Skill-issue-coding/OrdioArena/issues/96) | Multi-instance deploy on the self-hosted box      |
-| [#97](https://github.com/Skill-issue-coding/OrdioArena/issues/97) | Archive the pre-rewrite design docs               |
+| Issue                                                               | Title                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------- |
+| [#151](https://github.com/Skill-issue-coding/OrdioArena/issues/151) | Delete server/ and frontend/, rename the new dirs |
+| [#152](https://github.com/Skill-issue-coding/OrdioArena/issues/152) | Rewrite CLAUDE.md and the per-directory READMEs   |
+| [#153](https://github.com/Skill-issue-coding/OrdioArena/issues/153) | Multi-instance deploy on the self-hosted box      |
+| [#154](https://github.com/Skill-issue-coding/OrdioArena/issues/154) | Docs index and status headers after cutover       |
 
 ## Open questions
 

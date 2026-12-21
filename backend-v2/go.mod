@@ -1,5 +1,5 @@
 // The module path is the post-cutover path, not the current directory name.
-// This directory is backend-v2/ until S8 renames it to backend/ (issue #94);
+// This directory is backend-v2/ until S8 renames it to backend/ (issue #151);
 // declaring the final path now means that rename touches zero import lines.
 module github.com/Skill-issue-coding/OrdioArena/backend
 

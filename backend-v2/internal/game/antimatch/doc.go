@@ -18,5 +18,5 @@
 // Snapshot must never contain another player's unrevealed submission, that is
 // the entire game, so public and private state live in separate fields.
 //
-// Scaffold only. See docs/design/S7-anti-match.md, issues #87-#93.
+// Scaffold only. See docs/design/S7-anti-match.md, issues #143-#149.
 package antimatch

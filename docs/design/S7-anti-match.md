@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S7, issues [#87–#93](https://github.com/Skill-issue-coding/OrdioArena/milestone/12) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S7, issues [#143–#150](https://github.com/Skill-issue-coding/OrdioArena/milestone/23) · **Updated:** 2026-08-24
 >
 > Stage spec. Scoring trade-offs in [../decisions/anti-match-tuning.md](../decisions/anti-match-tuning.md).
 
@@ -115,15 +115,16 @@ Final scores asserted exactly, not "non-zero". No sleeps in suite.
 
 ## Issues
 
-| Issue                                                             | Title                                             |
-| ----------------------------------------------------------------- | ------------------------------------------------- |
-| [#87](https://github.com/Skill-issue-coding/OrdioArena/issues/87) | Anti-Match round loop, submissions, early advance |
-| [#88](https://github.com/Skill-issue-coding/OrdioArena/issues/88) | Duplicate detection and cosine scoring            |
-| [#89](https://github.com/Skill-issue-coding/OrdioArena/issues/89) | Apply the per-target AntiHiveThreshold            |
-| [#90](https://github.com/Skill-issue-coding/OrdioArena/issues/90) | Player leave handling and early-advance unblock   |
-| [#91](https://github.com/Skill-issue-coding/OrdioArena/issues/91) | Mid-round resync with private submissions         |
-| [#92](https://github.com/Skill-issue-coding/OrdioArena/issues/92) | Anti-Match game and results views                 |
-| [#93](https://github.com/Skill-issue-coding/OrdioArena/issues/93) | Three-player scenario tests including reconnect   |
+| Issue                                                               | Title                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------- |
+| [#143](https://github.com/Skill-issue-coding/OrdioArena/issues/143) | Anti-Match round loop, submissions, early advance |
+| [#144](https://github.com/Skill-issue-coding/OrdioArena/issues/144) | Duplicate detection and cosine scoring            |
+| [#145](https://github.com/Skill-issue-coding/OrdioArena/issues/145) | Apply the per-target AntiHiveThreshold            |
+| [#146](https://github.com/Skill-issue-coding/OrdioArena/issues/146) | Player leave handling and early-advance unblock   |
+| [#147](https://github.com/Skill-issue-coding/OrdioArena/issues/147) | Mid-round resync with private submissions         |
+| [#148](https://github.com/Skill-issue-coding/OrdioArena/issues/148) | Anti-Match game and results views                 |
+| [#149](https://github.com/Skill-issue-coding/OrdioArena/issues/149) | Three-player scenario tests including reconnect   |
+| [#150](https://github.com/Skill-issue-coding/OrdioArena/issues/150) | Browser smoke test: three tabs, one refresh       |
 
 ## Open questions
 

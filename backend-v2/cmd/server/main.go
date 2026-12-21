@@ -4,7 +4,7 @@
 // mount the router, serve, drain on SIGTERM. If logic accumulates here it is
 // untestable by construction, so it belongs in a package under internal/.
 //
-// See docs/design/S0-skeleton-tooling-ci.md, issue #50.
+// See docs/design/S0-skeleton-tooling-ci.md, issue #105.
 package main
 
 import (
@@ -131,7 +131,7 @@ func run() error {
 		return fmt.Errorf("shutdown: %w", err)
 	}
 
-	// S4 #67: only after Shutdown returns, cancel the root context so lobby
+	// S4 #121: only after Shutdown returns, cancel the root context so lobby
 	// goroutines drain. Order matters: reversed, in-flight requests reach
 	// lobbies that have already torn down.
 

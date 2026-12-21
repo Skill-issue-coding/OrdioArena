@@ -16,5 +16,5 @@
 // should ship without modifying any file outside itself. If it cannot, that is a
 // finding against the engine design, not an excuse.
 //
-// Scaffold only. See docs/design/S9-impostor.md, issues #98-#102.
+// Scaffold only. See docs/design/S9-impostor.md, issues #155-#159.
 package impostor

@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S2, issues [#59–#63](https://github.com/Skill-issue-coding/OrdioArena/milestone/7) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S2, issues [#114–#118](https://github.com/Skill-issue-coding/OrdioArena/milestone/18) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §1.
 
@@ -131,11 +131,11 @@ Browsers do not follow redirects on WebSocket handshake. `307` from non-owner no
 
 | Issue                                                             | Title                                                |
 | ----------------------------------------------------------------- | ---------------------------------------------------- |
-| [#59](https://github.com/Skill-issue-coding/OrdioArena/issues/59) | Rendezvous hashing and the Cluster interface         |
-| [#60](https://github.com/Skill-issue-coding/OrdioArena/issues/60) | POST /api/lobby with rejection-sampled room codes    |
-| [#61](https://github.com/Skill-issue-coding/OrdioArena/issues/61) | GET /api/lobby/{code}/route                          |
-| [#62](https://github.com/Skill-issue-coding/OrdioArena/issues/62) | WebSocket ownership guard, 421 on misdirect          |
-| [#63](https://github.com/Skill-issue-coding/OrdioArena/issues/63) | Client create and join flow through the route lookup |
+| [#114](https://github.com/Skill-issue-coding/OrdioArena/issues/114) | Rendezvous hashing and the Cluster interface         |
+| [#115](https://github.com/Skill-issue-coding/OrdioArena/issues/115) | POST /api/lobby with rejection-sampled room codes    |
+| [#116](https://github.com/Skill-issue-coding/OrdioArena/issues/116) | GET /api/lobby/{code}/route                          |
+| [#117](https://github.com/Skill-issue-coding/OrdioArena/issues/117) | WebSocket ownership guard, 421 on misdirect          |
+| [#118](https://github.com/Skill-issue-coding/OrdioArena/issues/118) | Client create and join flow through the route lookup |
 
 ## Open questions
 

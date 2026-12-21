@@ -20,5 +20,5 @@
 // as Unix milliseconds; clients render countdowns from those and never decide
 // when a phase ends.
 //
-// Scaffold only. See docs/design/S6-game-engine-registry.md, issues #81-#86.
+// Scaffold only. See docs/design/S6-game-engine-registry.md, issues #136-#141.
 package game

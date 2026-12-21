@@ -1,4 +1,4 @@
-> **Status:** Accepted, not implemented · **Tracking:** roadmap board, milestones S0–S10 · **Updated:** 2026-08-24
+> **Status:** Accepted, not implemented · **Tracking:** roadmap board, milestones S0–S10 · **Updated:** 2026-12-21
 >
 > This doc = _why_ behind rewrite. Stage order + progress live in
 > [`../roadmap.md`](../roadmap.md) and GitHub issues, not here.
@@ -23,10 +23,11 @@ port of code that already work.
 | ---------------- | -------- | -------------------------------------------------------------- |
 | `server/`        | Yes      | Identity, routing, lobby ownership all change shape            |
 | `frontend/`      | Yes      | Reconnect change state model; protocol types become generated  |
-| `preprocessing/` | **No**   | Logic unaffected. One output path move at cutover, three lines |
+| `preprocessing/` | **No**   | Logic unaffected. Path move at cutover; one new output file (S10) |
 
 Wordfile _contract_ survive untouched, same six files, same binary layout, same semantics. So Python
-pipeline need no coordination with this work in flight.
+pipeline need no coordination with this work in flight. One deliberate extension: S10 (Ordstegen)
+add seventh file, `ladder_words.json` (word + Korp frequency). Existing files not change.
 
 Wordfile _path_ not. Rewrite build in `backend-v2/`, S8 rename to `backend/`, so `server/wordfiles/`
 become `backend/wordfiles/` and three Python constants that hardcode it (`shared.py`,
@@ -180,7 +181,7 @@ Expiry behaviour per-phase, not global: in lobby, expiry remove seat; mid-game i
 
 ### Resync is a first-class part of the Game interface
 
-`Snapshot(playerID) any` = required method on `Game`, not optional add-on. Mode cannot merge without
+`Snapshot(playerID) protocol.GameSnapshot` (generated per-mode union) = required method on `Game`, not optional add-on. Mode cannot merge without
 it. Return everything player need to render current state from scratch: phase, deadlines, public
 state, own private state (secret word, role, submissions). This single reason reconnect designed in,
 not added later, retrofit `Snapshot` onto finished modes = where current codebase got stuck.

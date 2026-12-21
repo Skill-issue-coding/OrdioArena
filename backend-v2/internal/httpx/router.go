@@ -25,8 +25,8 @@ func Router(d Deps) http.Handler {
 		r.Use(requestLogger(l, d.clk))
 		r.Use(recoverer(l))
 		r.Get("/status", handleStatus(d.clk, d.started, d.instance, d.revision))
-		// S2 #61: r.Post("/lobby", ...)
-		// S2 #62: r.Get("/lobby/{code}/route", ...)
+		// S2 #115: r.Post("/lobby", ...)
+		// S2 #116: r.Get("/lobby/{code}/route", ...)
 	})
 
 	// WebSocket. Deliberately outside requestLogger: these connections live for
@@ -34,7 +34,7 @@ func Router(d Deps) http.Handler {
 	// not a request log. Connection lifecycle is logged by DomainConn in S4.
 	r.Route("/ws", func(r chi.Router) {
 		r.Use(recoverer(l))
-		// S2 #63 / S4 #67: r.Get("/game/{code}", ...)
+		// S2 #117 / S4 #121: r.Get("/game/{code}", ...)
 	})
 
 	return r

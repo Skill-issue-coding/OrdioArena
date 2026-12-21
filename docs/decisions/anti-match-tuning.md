@@ -1,4 +1,4 @@
-> **Status:** Options menu, decisions pending · **Tracking:** feeds S7, [#89](https://github.com/Skill-issue-coding/OrdioArena/issues/89) · **Updated:** 2026-08-24
+> **Status:** Options menu, decisions pending · **Tracking:** feeds S7, [#145](https://github.com/Skill-issue-coding/OrdioArena/issues/145) · **Updated:** 2026-08-24
 >
 > Decision doc: each section list options + trade-offs. Most **undecided**. Pick option in tracking issue before implement, then record choice here as `**Decision:**` line under section.
 >

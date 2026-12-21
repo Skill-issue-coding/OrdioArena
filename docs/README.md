@@ -25,17 +25,17 @@ that stage, issues, open questions. Read stage spec before picking up any issue 
 
 | Stage | Document                                                                         | Milestone                                                            |
 | ----- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| S0    | [design/S0-skeleton-tooling-ci.md](design/S0-skeleton-tooling-ci.md)             | [S0](https://github.com/Skill-issue-coding/OrdioArena/milestone/5)   |
-| S1    | [design/S1-protocol-contract.md](design/S1-protocol-contract.md)                 | [S1](https://github.com/Skill-issue-coding/OrdioArena/milestone/6)   |
-| S2    | [design/S2-cluster-routing.md](design/S2-cluster-routing.md)                     | [S2](https://github.com/Skill-issue-coding/OrdioArena/milestone/7)   |
-| S3    | [design/S3-session-tokens.md](design/S3-session-tokens.md)                       | [S3](https://github.com/Skill-issue-coding/OrdioArena/milestone/8)   |
-| S4    | [design/S4-websocket-seats-reconnect.md](design/S4-websocket-seats-reconnect.md) | [S4](https://github.com/Skill-issue-coding/OrdioArena/milestone/9)   |
-| S5    | [design/S5-lobby-domain.md](design/S5-lobby-domain.md)                           | [S5](https://github.com/Skill-issue-coding/OrdioArena/milestone/10)  |
-| S6    | [design/S6-game-engine-registry.md](design/S6-game-engine-registry.md)           | [S6](https://github.com/Skill-issue-coding/OrdioArena/milestone/11)  |
-| S7    | [design/S7-anti-match.md](design/S7-anti-match.md)                               | [S7](https://github.com/Skill-issue-coding/OrdioArena/milestone/12)  |
-| S8    | [design/S8-cutover.md](design/S8-cutover.md)                                     | [S8](https://github.com/Skill-issue-coding/OrdioArena/milestone/13)  |
-| S9    | [design/S9-impostor.md](design/S9-impostor.md)                                   | [S9](https://github.com/Skill-issue-coding/OrdioArena/milestone/14)  |
-| S10   | [design/S10-new-modes.md](design/S10-new-modes.md)                               | [S10](https://github.com/Skill-issue-coding/OrdioArena/milestone/15) |
+| S0    | [design/S0-skeleton-tooling-ci.md](design/S0-skeleton-tooling-ci.md)             | [S0](https://github.com/Skill-issue-coding/OrdioArena/milestone/16)   |
+| S1    | [design/S1-protocol-contract.md](design/S1-protocol-contract.md)                 | [S1](https://github.com/Skill-issue-coding/OrdioArena/milestone/17)   |
+| S2    | [design/S2-cluster-routing.md](design/S2-cluster-routing.md)                     | [S2](https://github.com/Skill-issue-coding/OrdioArena/milestone/18)   |
+| S3    | [design/S3-session-tokens.md](design/S3-session-tokens.md)                       | [S3](https://github.com/Skill-issue-coding/OrdioArena/milestone/19)   |
+| S4    | [design/S4-websocket-seats-reconnect.md](design/S4-websocket-seats-reconnect.md) | [S4](https://github.com/Skill-issue-coding/OrdioArena/milestone/20)   |
+| S5    | [design/S5-lobby-domain.md](design/S5-lobby-domain.md)                           | [S5](https://github.com/Skill-issue-coding/OrdioArena/milestone/21)  |
+| S6    | [design/S6-game-engine-registry.md](design/S6-game-engine-registry.md)           | [S6](https://github.com/Skill-issue-coding/OrdioArena/milestone/22)  |
+| S7    | [design/S7-anti-match.md](design/S7-anti-match.md)                               | [S7](https://github.com/Skill-issue-coding/OrdioArena/milestone/23)  |
+| S8    | [design/S8-cutover.md](design/S8-cutover.md)                                     | [S8](https://github.com/Skill-issue-coding/OrdioArena/milestone/24)  |
+| S9    | [design/S9-impostor.md](design/S9-impostor.md)                                   | [S9](https://github.com/Skill-issue-coding/OrdioArena/milestone/25)  |
+| S10   | [design/S10-ordstegen.md](design/S10-ordstegen.md)                               | [S10](https://github.com/Skill-issue-coding/OrdioArena/milestone/26) |
 
 ## Still current, outside the rewrite
 

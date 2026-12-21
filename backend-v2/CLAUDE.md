@@ -74,7 +74,7 @@ correction into an unrelated answer.
 Each stage's exit criteria are the next stage's assumptions. Do not build S2 abstractions into S0
 code "so it's ready". A `Deps` field for a hub that does not exist, an error helper with no caller, a
 config variable nothing reads, each one is a guess at a shape that the stage itself would have
-taught. Leave a `// S2 #61:` comment where the seam goes and stop there.
+taught. Leave a `// S2 #116:` comment where the seam goes and stop there.
 
 ---
 
@@ -93,8 +93,8 @@ taught. Leave a `// S2 #61:` comment where the seam goes and stop there.
 | containers         | `Dockerfile` (multi-stage, static binary, non-root), `Caddyfile`, `docker-compose.yml`. Three instances behind Caddy, healthchecked on `/api/status`, proxy bound to `127.0.0.1`.                       |
 | CI                 | `.github/workflows/ci.yml`. `gofmt`, build, vet, `test -race`, golangci-lint, plus a smoke job that runs the compose stack.                                                                             |
 
-S0 is not closed. Still missing: tests in `httpx` (#50) and a `web` job in CI once `web/` is
-committed (#52). golangci-lint refuses to lint a language version newer than the Go it was itself
+S0 is not closed. Still missing: tests in `httpx` (#105) and a `web` job in CI once `web/` is
+committed (#107). golangci-lint refuses to lint a language version newer than the Go it was itself
 built with, so the release pinned in `ci.yml` has to keep pace with `go.mod`; expect to bump it on
 every toolchain bump.
 
@@ -113,18 +113,18 @@ makes that a compiler guarantee rather than a convention.
 ```text
 cmd/server/          wiring only, config → deps → router → serve → drain
 internal/
-  config/            env load, validate, freeze                    S0  #50
-  clock/             Clock interface, real + fake                  S0  #51
-  logging/           root logger, attribute keys, redaction        S0  #50
-  httpx/             router, middleware, handlers                  S0  #50
-  protocol/          envelope, events, payloads, TS codegen        S1  #55–#58
-  cluster/           HRW ownership, peer list, routing             S2  #59–#63
-  token/             session token mint/verify                     S3  #64–#66
-  session/           hub, lobbies, seats, connections              S4  #67–#80
-  game/              engine, phase chain, mode registry            S6  #81–#86
-    antimatch/       Anti-matchning                                S7  #87–#93
-    impostor/        Hitta Impostern                               S9  #98–#102
-  words/             dictionary, vectors, targets                  S6  #85
+  config/            env load, validate, freeze                    S0  #105
+  clock/             Clock interface, real + fake                  S0  #106
+  logging/           root logger, attribute keys, redaction        S0  #105
+  httpx/             router, middleware, handlers                  S0  #105
+  protocol/          envelope, events, payloads, TS codegen        S1  #110–#113
+  cluster/           HRW ownership, peer list, routing             S2  #114–#118
+  token/             session token mint/verify                     S3  #119–#120
+  session/           hub, lobbies, seats, connections              S4  #121–#134
+  game/              engine, phase chain, mode registry            S6  #136–#141
+    antimatch/       Anti-matchning                                S7  #143–#149
+    impostor/        Hitta Impostern                               S9  #155–#159
+  words/             dictionary, vectors, targets                  S6  #140
 ```
 
 `cmd/server/main.go` does wiring and nothing else. Logic placed there is untestable by construction,
@@ -307,7 +307,7 @@ gofmt -l .              # must print nothing
   browser renders. `"Hittade inget rum med den koden."`
 - **All logs and internal errors are English.**
 - Standard Go naming; receivers are one or two letters. `String()` for `fmt.Stringer`, not `ToString()`.
-- `gofmt` clean, `golangci-lint` clean. Deprecated symbols are build failures once CI lands (#53), so
+- `gofmt` clean, `golangci-lint` clean. Deprecated symbols are build failures once CI lands (#108), so
   do not reach for `middleware.RealIP` and friends.
 
 ---

@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S3, issues [#64–#66](https://github.com/Skill-issue-coding/OrdioArena/milestone/8) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S3, issues [#119, #120](https://github.com/Skill-issue-coding/OrdioArena/milestone/19) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §2.
 
@@ -112,11 +112,10 @@ current key. Retired keys stay accepted for at least one token lifetime.
 
 ## Issues
 
-| Issue                                                             | Title                                                |
-| ----------------------------------------------------------------- | ---------------------------------------------------- |
-| [#64](https://github.com/Skill-issue-coding/OrdioArena/issues/64) | Signed session token: mint, verify, expiry           |
-| [#65](https://github.com/Skill-issue-coding/OrdioArena/issues/65) | SESSION_SECRET config with refuse-to-boot validation |
-| [#66](https://github.com/Skill-issue-coding/OrdioArena/issues/66) | Key id and keyset so the signing key can rotate      |
+| Issue                                                               | Title                                               |
+| ------------------------------------------------------------------- | --------------------------------------------------- |
+| [#119](https://github.com/Skill-issue-coding/OrdioArena/issues/119) | Signed session token: mint, verify, expiry          |
+| [#120](https://github.com/Skill-issue-coding/OrdioArena/issues/120) | Session keyset: key id, rotation, boot fingerprints |
 
 ## Open questions
 

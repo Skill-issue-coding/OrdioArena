@@ -17,5 +17,5 @@
 //
 // Signatures are compared with hmac.Equal, never ==.
 //
-// Scaffold only. See docs/design/S3-session-tokens.md, issues #64-#66.
+// Scaffold only. See docs/design/S3-session-tokens.md, issues #119-#120.
 package token

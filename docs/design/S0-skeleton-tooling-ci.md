@@ -1,4 +1,4 @@
-> **Status:** Started · **Tracking:** milestone S0, issues [#50–#54](https://github.com/Skill-issue-coding/OrdioArena/milestone/5) · **Updated:** 2026-08-28
+> **Status:** Started · **Tracking:** milestone S0, issues [#105–#109](https://github.com/Skill-issue-coding/OrdioArena/milestone/16) · **Updated:** 2026-08-28
 >
 > Stage spec: what get built, why shaped that way. Done-or-not answered by milestone.
 > Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md).
@@ -186,11 +186,11 @@ three share one `SESSION_KEYS` and `SESSION_KEY_CURRENT`, and one identical `CLU
 
 | Issue                                                             | Title                                                    |
 | ----------------------------------------------------------------- | -------------------------------------------------------- |
-| [#50](https://github.com/Skill-issue-coding/OrdioArena/issues/50) | Go skeleton: chi router, slog, config, graceful shutdown |
-| [#51](https://github.com/Skill-issue-coding/OrdioArena/issues/51) | Clock interface with real and fake implementations       |
-| [#52](https://github.com/Skill-issue-coding/OrdioArena/issues/52) | Vite + React 19 + TanStack Router + Tailwind v4 scaffold |
-| [#53](https://github.com/Skill-issue-coding/OrdioArena/issues/53) | CI pipeline: vet, lint, test -race, typecheck, builds    |
-| [#54](https://github.com/Skill-issue-coding/OrdioArena/issues/54) | Dockerfiles and 3-instance compose stack behind a proxy  |
+| [#105](https://github.com/Skill-issue-coding/OrdioArena/issues/105) | Go skeleton: chi router, slog, config, graceful shutdown |
+| [#106](https://github.com/Skill-issue-coding/OrdioArena/issues/106) | Clock interface with real and fake implementations       |
+| [#107](https://github.com/Skill-issue-coding/OrdioArena/issues/107) | Vite + React 19 + TanStack Router + Tailwind v4 scaffold |
+| [#108](https://github.com/Skill-issue-coding/OrdioArena/issues/108) | CI pipeline: vet, lint, test -race, typecheck, builds    |
+| [#109](https://github.com/Skill-issue-coding/OrdioArena/issues/109) | Dockerfiles and 3-instance compose stack behind a proxy  |
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 # backend-v2
 
 The OrdioArena game backend, rewritten. **Scaffold only**, package layout and doc comments, no
-behaviour yet. The current stage is S0 ([issues #50–#54](https://github.com/Skill-issue-coding/OrdioArena/milestone/5)).
+behaviour yet. The current stage is S0 ([issues #105–#109](https://github.com/Skill-issue-coding/OrdioArena/milestone/16)).
 
 The old backend is still at `../server/` and still runs. It stays there, readable, until the S8
 cutover deletes it.
@@ -23,18 +23,18 @@ touch before touching it.
 ```text
 cmd/server/          wiring only: config → deps → router → serve → drain
 internal/
-  config/            env load, validate, freeze              S0  #50
-  clock/             Clock interface, real + fake            S0  #51
-  logging/           root logger, attr keys, redaction       S0  #50
-  httpx/             router, middleware, /api/status         S0  #50
-  protocol/          envelope, events, payloads, codegen     S1  #55-#58
-  cluster/           HRW ownership, peer list, routing       S2  #59-#63
-  token/             session token mint/verify               S3  #64-#66
-  session/           hub, lobby, seats, connections          S4  #67-#80
-  game/              engine, phases, mode registry           S6  #81-#86
-    antimatch/       Anti-matchning                          S7  #87-#93
-    impostor/        Hitta Impostern                         S9  #98-#102
-  words/             dictionary, vectors, targets            S6  #85
+  config/            env load, validate, freeze              S0  #105
+  clock/             Clock interface, real + fake            S0  #106
+  logging/           root logger, attr keys, redaction       S0  #105
+  httpx/             router, middleware, /api/status         S0  #105
+  protocol/          envelope, events, payloads, codegen     S1  #110-#113
+  cluster/           HRW ownership, peer list, routing       S2  #114-#118
+  token/             session token mint/verify               S3  #119-#120
+  session/           hub, lobby, seats, connections          S4  #121-#134
+  game/              engine, phases, mode registry           S6  #136-#141
+    antimatch/       Anti-matchning                          S7  #143-#149
+    impostor/        Hitta Impostern                         S9  #155-#159
+  words/             dictionary, vectors, targets            S6  #140
 ```
 
 Everything is under `internal/`. Nothing here is a library for outside consumers, and `internal/`
@@ -44,7 +44,7 @@ makes that a compiler guarantee rather than a convention.
 
 `go.mod` declares `github.com/Skill-issue-coding/OrdioArena/backend`, but the directory is
 `backend-v2/`. That is deliberate: S8 renames the directory to `backend/`
-([#94](https://github.com/Skill-issue-coding/OrdioArena/issues/94)), and declaring the final module
+([#151](https://github.com/Skill-issue-coding/OrdioArena/issues/151)), and declaring the final module
 path now means the rename touches zero import lines.
 
 ## The three invariants
@@ -74,7 +74,7 @@ go test -race ./...     # -race is mandatory, not optional
 gofmt -l .              # must print nothing
 ```
 
-There is nothing to run yet, `cmd/server` is a stub until #50.
+There is nothing to run yet, `cmd/server` is a stub until #105.
 
 ## Environment variables
 

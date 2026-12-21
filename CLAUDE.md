@@ -48,7 +48,7 @@ milestones S0–S10.
   before picking up any issue in that milestone.**
 - `docs/design/0002-word-selection.md`: target and vocabulary selection, largely implemented.
 - `docs/decisions/anti-match-tuning.md`: scoring and balance levers with trade-offs, options still
-  open (feeds S7, issue #89).
+  open (feeds S7, issue #145).
 
 `docs/design/0001-reconnect.md` and `docs/notes/architecture-review.md` described the server being
 replaced and have been **deleted**, superseded by 0003 and the stage specs. They are in git
@@ -79,7 +79,7 @@ npm run format                     # prettier --write
 python stage_1.py … stage_7.py     # stage_8 optional, stage_9 enriches targets
 ```
 
-There is no test suite yet; the rewrite gets CI with `go test -race` in S0 (issue #53). If you add
+There is no test suite yet; the rewrite gets CI with `go test -race` in S0 (issue #108). If you add
 Go code with non-trivial logic, add a `_test.go`: game logic is already dependency-injectable
 (dict pointer, outputs channel, `onDone`). Anything touching goroutines or timers must be checked
 with `go test -race`.
@@ -139,9 +139,9 @@ There is no codegen. A mismatch fails silently at runtime, not at compile time.
 
 **4. Adding a game mode touches 4+ switch sites.** `SetMode`, `ModeSettings`, `ApplySetting`, game
 construction in the `StartGameRequests` case, plus a settings field on `GameLobby`. `contexto` and
-`synonym` are still unimplemented. A mode registry pays this cost once —
-`docs/design/S6-game-engine-registry.md` specifies it. The rewrite does it in S6 (issue #83) and the two missing modes land after
-it in S10 (issues #103, #104), do not implement them against the current switch sites.
+`synonym` were never implemented and are dropped from the rewrite. A mode registry pays this cost once —
+`docs/design/S6-game-engine-registry.md` specifies it. The rewrite does it in S6 (issue #138) and S10 adds Ordstegen in their place
+(`docs/design/S10-ordstegen.md`). Do not implement new modes against the current switch sites.
 
 **5. All timers are server-authoritative.** Phase events carry `start_time`, `ready_time`
 (= start + 2 s `SYNC_DELAY`) and `end_time` as Unix millisecond timestamps. Clients render
@@ -182,7 +182,7 @@ the constraint above is still real: do not deploy the current server to more tha
   architecture: one lobby is already one goroutine with no cross-lobby state. Consistent hashing
   on the room code, which means the code must be visible to the router (`/ws/game/{code}` rather
   than `/ws/game`).
-- **Keep the session token opaque and instance-agnostic** when it is built (S3, issue #64). No node
+- **Keep the session token opaque and instance-agnostic** when it is built (S3, issue #119). No node
   id, no shard hint. A stateless token stays valid across any topology; one that encodes placement
   turns every future scaling decision into a token-format migration.
 - **The signing secret must be identical on every instance**, that is what lets any instance
@@ -233,7 +233,7 @@ All four are Swedish word modes scored by cosine distance over the same vectors.
 min/max ranges are in `server/README.md`.
 
 `impostor` and `anti_match` are implemented. `contexto_battle` and `synonym_duel` have settings
-only, `Run` is not implemented, and they land in S10 after the mode registry (see invariant 4).
+only and are dropped: the rewrite replaces them with Ordstegen in S10 (see invariant 4).
 
 ## NLP and language constraints
 
@@ -304,11 +304,11 @@ likely to bite:
    lobby; mid-game this eliminates them. Replaced by the seat model in S4.
 2. **Data races on `Client` fields.** `client.Lobby` and `client.Profile` are written from up to
    three goroutines without synchronisation. Run with `-race` before trusting concurrency changes.
-   Fixed by construction in the S4 seat model (issue #70), not by adding mutexes here.
+   Fixed by construction in the S4 seat model (issue #124), not by adding mutexes here.
 3. **`AntiMatchGame` ignores `playerLeft`**: the channel case is commented out, so a mid-game
-   disconnect leaves a slot that blocks the early-advance check (S7, issue #90).
+   disconnect leaves a slot that blocks the early-advance check (S7, issue #146).
 4. **`CheckOrigin` returns `true`** for all WebSocket origins (`server/handlers/websocket.go`).
-   Must be restricted before production (S4, issue #68).
+   Must be restricted before production (S4, issue #122).
 5. **Anti-Match never applies `matchThreshold()`**: the per-target "too random" cutoff is loaded
    from `targets.json` but unused in scoring. See `docs/decisions/anti-match-tuning.md` §2
-   (S7, issue #89).
+   (S7, issue #145).

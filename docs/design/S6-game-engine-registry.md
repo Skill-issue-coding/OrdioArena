@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S6, issues [#81–#86](https://github.com/Skill-issue-coding/OrdioArena/milestone/11) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S6, issues [#136–#142](https://github.com/Skill-issue-coding/OrdioArena/milestone/22) · **Updated:** 2026-12-21
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §4, §5.
 
@@ -16,7 +16,7 @@
 type Game interface {
     Run()
     HandleInput(ev Event)
-    Snapshot(playerID uuid.UUID) any   // public + that player's private state
+    Snapshot(playerID uuid.UUID) protocol.GameSnapshot   // public + that player's private state
     PlayerLeft(playerID uuid.UUID)
     Stop()
 }
@@ -85,7 +85,7 @@ Test assert every registered mode has schema + constructor. Acceptance check blu
 grep -rn 'switch.*[Mm]ode' backend-v2/     →  nothing outside the registry
 ```
 
-Pay cost once, **before** third and fourth modes, not after. Current codebase made that mistake, why `contexto` and `synonym` still unimplemented.
+Pay cost once, **before** third and fourth modes, not after. Current codebase made that mistake, why `contexto` and `synonym` never got implemented (both since dropped, see S10).
 
 ## Server-authoritative timestamps
 
@@ -97,7 +97,8 @@ Client estimate clock offset during handshake. Device with wrong system clock st
 
 ## Dictionary
 
-Wordfiles contract unchanged: same six files, same binary layout. `preprocessing/` needs no coordination during rewrite.
+Wordfiles contract unchanged: same six files, same binary layout (S10 adds a seventh, mode-specific
+`ladder_words.json`). Directory from `WORDFILES_DIR`, so S8's move is a config change. `preprocessing/` needs no coordination during rewrite.
 
 - `vocab.bin`, raw little-endian float32 vectors, no CSV parsing at startup
 - `vocab.json`, word list, index-aligned with binary
@@ -115,28 +116,31 @@ Startup fail loud, name missing file. Backend cannot function without these.
 
 ## Decisions taken in this stage
 
-| Decision                            | Rationale                                                |
-| ----------------------------------- | -------------------------------------------------------- |
-| `Snapshot` mandatory on interface   | Mode that cannot describe itself no compile              |
-| Registry instead of switch sites    | Add mode stop costing four edits                         |
-| All timers through injected `Clock` | Phase tests run instant, deterministic                   |
-| Server enforces phase deadlines     | Client timer = rendering detail, not authority           |
-| Dictionary read-only after load     | Shared across lobbies, no synchronisation                |
-| Test mode before real mode          | Debug engine + `anti_match` at once = two bugs at a time |
+| Decision                               | Rationale                                                |
+| -------------------------------------- | -------------------------------------------------------- |
+| `Snapshot` mandatory on interface      | Mode that cannot describe itself no compile              |
+| Registry instead of switch sites       | Add mode stop costing four edits                         |
+| All timers through injected `Clock`    | Phase tests run instant, deterministic                   |
+| Server enforces phase deadlines        | Client timer = rendering detail, not authority           |
+| Dictionary read-only after load        | Shared across lobbies, no synchronisation                |
+| Test mode before real mode             | Debug engine + `anti_match` at once = two bugs at a time |
+| No `OnTick` (decided 2026-12-21)       | Its only user, Kontext Strid, was dropped                |
+| Many inputs per phase + sub-deadlines  | Ordstegen steps and Impostor turns, designed in up front |
+| `Snapshot` returns generated union     | Largest wire payload must go through codegen, not `any`  |
+| `MinPlayers`/`MaxPlayers` on `ModeDef` | Ordstegen is solo-capable; others need three             |
 
 ## Issues
 
-| Issue                                                             | Title                                           |
-| ----------------------------------------------------------------- | ----------------------------------------------- |
-| [#81](https://github.com/Skill-issue-coding/OrdioArena/issues/81) | Game interface with mandatory Snapshot          |
-| [#82](https://github.com/Skill-issue-coding/OrdioArena/issues/82) | GameBase and the Phase chain                    |
-| [#83](https://github.com/Skill-issue-coding/OrdioArena/issues/83) | Mode registry replacing the switch sites        |
-| [#84](https://github.com/Skill-issue-coding/OrdioArena/issues/84) | Server-authoritative phase timestamps via Clock |
-| [#85](https://github.com/Skill-issue-coding/OrdioArena/issues/85) | Dictionary loading from wordfiles               |
-| [#86](https://github.com/Skill-issue-coding/OrdioArena/issues/86) | Throwaway test mode and fake-clock phase tests  |
+| Issue                                                               | Title                                           |
+| ------------------------------------------------------------------- | ----------------------------------------------- |
+| [#136](https://github.com/Skill-issue-coding/OrdioArena/issues/136) | Game interface with mandatory Snapshot          |
+| [#137](https://github.com/Skill-issue-coding/OrdioArena/issues/137) | GameBase and the Phase chain                    |
+| [#138](https://github.com/Skill-issue-coding/OrdioArena/issues/138) | Mode registry replacing the switch sites        |
+| [#139](https://github.com/Skill-issue-coding/OrdioArena/issues/139) | Server-authoritative phase timestamps via Clock |
+| [#140](https://github.com/Skill-issue-coding/OrdioArena/issues/140) | Dictionary loading from wordfiles               |
+| [#141](https://github.com/Skill-issue-coding/OrdioArena/issues/141) | Throwaway test mode and fake-clock phase tests  |
+| [#142](https://github.com/Skill-issue-coding/OrdioArena/issues/142) | Client clock offset and countdown hook          |
 
 ## Open questions
 
-- **Does `Phase` need `OnTick`?** Contexto Battle (S10) want continuous feedback during phase. Better find out here than bolt on in S10, exactly what test mode exists to surface.
-- **`Snapshot(playerID) any` returning `any`.** Honest, each mode shape differs, but gives up type safety at boundary. Alternative = generic `Game[T]`, complicates registry map. Keep `any` unless S7 make it painful.
 - **Dictionary load time.** If boot slow enough to hurt rolling deploys, lazy-load vectors = lever. Trades startup cost for first-request latency.

@@ -10,5 +10,5 @@
 // An unknown inbound event type is logged and dropped, never fatal: during a
 // rolling deploy a newer client talking to an older instance is normal.
 //
-// Scaffold only. See docs/design/S1-protocol-contract.md, issues #55-#58.
+// Scaffold only. See docs/design/S1-protocol-contract.md, issues #110-#113.
 package protocol

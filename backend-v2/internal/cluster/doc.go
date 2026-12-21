@@ -18,5 +18,5 @@
 // The hash function must be stable across processes. Never maphash, whose seed
 // is per-process by design.
 //
-// Scaffold only. See docs/design/S2-cluster-routing.md, issues #59-#63.
+// Scaffold only. See docs/design/S2-cluster-routing.md, issues #114-#118.
 package cluster

@@ -14,5 +14,5 @@
 // Once the logger is built, the main function takes this returned Source and logs it.
 // For security, the Source only ever contains configuration keys, never the actual values.
 //
-// See docs/design/S0-skeleton-tooling-ci.md, issue #50.
+// See docs/design/S0-skeleton-tooling-ci.md, issue #105.
 package config

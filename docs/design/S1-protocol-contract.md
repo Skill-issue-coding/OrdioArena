@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S1, issues [#55–#58](https://github.com/Skill-issue-coding/OrdioArena/milestone/6) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S1, issues [#110–#113](https://github.com/Skill-issue-coding/OrdioArena/milestone/17) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §3.
 
@@ -95,10 +95,10 @@ Backend README event tables generated from same registry, docs cannot drift.
 
 | Issue                                                             | Title                                                  |
 | ----------------------------------------------------------------- | ------------------------------------------------------ |
-| [#55](https://github.com/Skill-issue-coding/OrdioArena/issues/55) | Event envelope, EventType registry, payload structs    |
-| [#56](https://github.com/Skill-issue-coding/OrdioArena/issues/56) | Go to TypeScript protocol generator                    |
-| [#57](https://github.com/Skill-issue-coding/OrdioArena/issues/57) | Typed client transport: discriminated union and guards |
-| [#58](https://github.com/Skill-issue-coding/OrdioArena/issues/58) | CI drift check and generated event tables              |
+| [#110](https://github.com/Skill-issue-coding/OrdioArena/issues/110) | Event envelope, EventType registry, payload structs    |
+| [#111](https://github.com/Skill-issue-coding/OrdioArena/issues/111) | Go to TypeScript protocol generator                    |
+| [#112](https://github.com/Skill-issue-coding/OrdioArena/issues/112) | Typed client transport: discriminated union and guards |
+| [#113](https://github.com/Skill-issue-coding/OrdioArena/issues/113) | CI drift check and generated event tables              |
 
 ## Open questions
 

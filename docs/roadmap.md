@@ -1,4 +1,4 @@
-> **Status:** Active · **Tracking:** milestones S0–S10 on roadmap board · **Updated:** 2026-08-24
+> **Status:** Active · **Tracking:** milestones S0–S10 on roadmap board · **Updated:** 2026-12-21
 >
 > This doc = stage plan. Stage _done_ or not answered by its GitHub milestone, never this file.
 > _Why_ behind architecture in
@@ -26,7 +26,7 @@ S9. Every stage ends in something demonstrable, not "code written".
 | **S7**  | `anti_match`, end to end            | Three players finish game, one reconnects mid-round             |
 | **S8**  | Cutover                             | Old `server/` + `frontend/` deleted, docs match reality         |
 | **S9**  | `impostor`                          | Second mode ships without touching engine code                  |
-| **S10** | `contexto_battle` + `synonym_duel`  | All four modes playable                                         |
+| **S10** | `ordstegen`                         | All three modes playable, Ordstegen works solo                  |
 
 First playable build = **S7**. S0–S6 = infrastructure. Front-loading is whole point of rewrite —
 buys reconnect and scale free in every later stage.
@@ -139,7 +139,7 @@ cleanly fences first. `go test -race` green.
 - Empty-lobby TTL collects abandoned rooms.
 - All user-facing strings Swedish.
 
-**Exit:** 3–12 players join and leave, host can leave without breaking room, empty lobby disappears
+**Exit:** 1–12 players join and leave (per-mode limits enforced at start), host can leave without breaking room, empty lobby disappears
 on its own.
 
 ---
@@ -156,7 +156,11 @@ on its own.
   a mode costs today.
 - Server-authoritative timestamps (`start_time`, `ready_time` = start + 2 s, `end_time`) as Unix
   ms, all from `Clock`. Clients render countdowns; never decide when phase ends.
-- Dictionary loading from existing `wordfiles/`, same six files, same binary layout.
+- Dictionary loading from existing `wordfiles/`, same six files, same binary layout, directory from
+  `WORDFILES_DIR`.
+- Phase chain supports many inputs per player per phase and sub-deadlines inside a phase (needed by
+  S9 and S10). No `OnTick`.
+- `ModeDef` carries `MinPlayers` / `MaxPlayers`; `Snapshot` returns a generated per-mode union, not `any`.
 
 **Exit:** throwaway test mode runs full phase chain on fake clock, deterministic, no sleeps,
 race-clean.
@@ -208,17 +212,21 @@ Can start parallel with S8 if cutover scheduled around deploy window. Depends on
 
 ---
 
-## S10 · `contexto_battle` + `synonym_duel`
+## S10 · `ordstegen`
 
-**Goal:** two modes that only ever existed as settings.
+**Goal:** third mode. Parallel, quick, playable solo.
 
-- **Kontext Strid**, continuous guessing toward hidden target. Closest last guess when timer
-  expires wins round.
-- **Synonym Duell**, everyone submits synonym. Submission semantically furthest from target
-  eliminated. Last player standing wins.
+Word ladder: change letters step by step from start word to goal word (`räkna → sakna → spana →
+stava`). Everyone gets same puzzle at once, builds own ladder. Solo = one-seat lobby.
 
-Both = new game logic on proven engine. If either needs engine change, that is finding worth
-recording against S6.
+- Ladder word list = vocab ∩ Korp frequency, plus blocklist. New seventh wordfile
+  `ladder_words.json`, deliberate contract extension.
+- Puzzles generated with BFS solvability check, 3–5 steps.
+- Replaces `contexto_battle` + `synonym_duel` (dropped 2026-12-21, rationale in
+  [`design/S10-ordstegen.md`](design/S10-ordstegen.md)).
+
+New game logic on proven engine. If it needs engine change, that is finding worth recording
+against S6. Depends on S7, not S8 or S9.
 
 ---
 
@@ -230,4 +238,5 @@ recording against S6.
   drop. Moving session between devices adds real UX and real security surface, whoever holds token
   owns seat.
 - **Accounts, logins, persistent player history.** Zero-friction path is product.
-- **Preprocessing work.** Tracked separately. Wordfiles contract does not move during rewrite.
+- **Preprocessing work.** Tracked separately. Wordfiles contract does not move during rewrite, with
+  one exception: S10 adds `ladder_words.json`. Existing six files unchanged.

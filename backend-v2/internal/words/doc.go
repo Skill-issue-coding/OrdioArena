@@ -16,5 +16,5 @@
 // with no synchronisation. It is the only large shared structure in the backend,
 // so that property is load-bearing: do not add a mutating method.
 //
-// Scaffold only. See docs/design/S6-game-engine-registry.md, issue #85.
+// Scaffold only. See docs/design/S6-game-engine-registry.md, issue #140.
 package words

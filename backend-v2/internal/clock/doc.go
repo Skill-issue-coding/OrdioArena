@@ -18,5 +18,5 @@
 // to observe mid-flight states. Fake is included in standard builds for cross-
 // package testing but must never be used in production.
 //
-// See docs/design/S0-skeleton-tooling-ci.md, issue #51.
+// See docs/design/S0-skeleton-tooling-ci.md, issue #106.
 package clock

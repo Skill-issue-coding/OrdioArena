@@ -1,4 +1,4 @@
-> **Status:** Not started · **Tracking:** milestone S4, issues [#67–#74](https://github.com/Skill-issue-coding/OrdioArena/milestone/9) · **Updated:** 2026-08-24
+> **Status:** Not started · **Tracking:** milestone S4, issues [#121–#128](https://github.com/Skill-issue-coding/OrdioArena/milestone/20) · **Updated:** 2026-08-24
 >
 > Stage spec. Architecture rationale: [0003-rewrite-architecture.md](0003-rewrite-architecture.md) §2.
 
@@ -142,14 +142,14 @@ Development default permit localhost only. Production refuse to boot with empty 
 
 | Issue                                                             | Title                                                    |
 | ----------------------------------------------------------------- | -------------------------------------------------------- |
-| [#67](https://github.com/Skill-issue-coding/OrdioArena/issues/67) | WebSocket transport on coder/websocket                   |
-| [#68](https://github.com/Skill-issue-coding/OrdioArena/issues/68) | Restrict CheckOrigin to an origin allowlist              |
-| [#69](https://github.com/Skill-issue-coding/OrdioArena/issues/69) | Hub and lobby goroutines with non-blocking sends         |
-| [#70](https://github.com/Skill-issue-coding/OrdioArena/issues/70) | Seat model with epoch fencing                            |
-| [#71](https://github.com/Skill-issue-coding/OrdioArena/issues/71) | Disconnect grace timers routed through the lobby channel |
-| [#72](https://github.com/Skill-issue-coding/OrdioArena/issues/72) | Socket handshake and resync snapshot                     |
-| [#73](https://github.com/Skill-issue-coding/OrdioArena/issues/73) | Client token storage, backoff reconnect, resume          |
-| [#74](https://github.com/Skill-issue-coding/OrdioArena/issues/74) | Race tests for seats, epochs and grace expiry            |
+| [#121](https://github.com/Skill-issue-coding/OrdioArena/issues/121) | WebSocket transport on coder/websocket                   |
+| [#122](https://github.com/Skill-issue-coding/OrdioArena/issues/122) | Restrict CheckOrigin to an origin allowlist              |
+| [#123](https://github.com/Skill-issue-coding/OrdioArena/issues/123) | Hub and lobby goroutines with non-blocking sends         |
+| [#124](https://github.com/Skill-issue-coding/OrdioArena/issues/124) | Seat model with epoch fencing                            |
+| [#125](https://github.com/Skill-issue-coding/OrdioArena/issues/125) | Disconnect grace timers routed through the lobby channel |
+| [#126](https://github.com/Skill-issue-coding/OrdioArena/issues/126) | Socket handshake and resync snapshot                     |
+| [#127](https://github.com/Skill-issue-coding/OrdioArena/issues/127) | Client token storage, backoff reconnect, resume          |
+| [#128](https://github.com/Skill-issue-coding/OrdioArena/issues/128) | Race tests for seats, epochs and grace expiry            |
 
 ## Open questions
 
